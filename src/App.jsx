@@ -190,12 +190,13 @@ function App() {
 
   useEffect(() => {
     const section = document.getElementById('about')
-    if (!section || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const heading = section?.querySelector('h2')
+    if (!heading || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const observer = new IntersectionObserver(([entry]) => {
       section.classList.toggle('intro-in-view', entry.isIntersecting)
-    }, { threshold: 0, rootMargin: '0px 0px -60px 0px' })
+    }, { threshold: 0.12, rootMargin: '0px 0px -70px 0px' })
     section.classList.add('intro-motion-ready')
-    observer.observe(section)
+    observer.observe(heading)
     return () => {
       observer.disconnect()
       section.classList.remove('intro-motion-ready', 'intro-in-view')
@@ -300,6 +301,7 @@ function App() {
       <section className="process" id="process">
         <div className="process-heading"><div className="section-no">/ 02 — HOW WE WORK</div><h2>Simple process.<br/><em>Serious results.</em></h2></div>
         <div className="steps">
+          <div className="process-runner" aria-hidden="true"></div>
           {[['01','DISCOVER','We listen, learn, and map the right direction.'],['02','DESIGN','We turn strategy into a bold, intuitive experience.'],['03','CREATE','We craft the content, assets, and tools your brand needs.'],['04','GROW','We launch, learn, and help your brand keep moving.']].map((s) => <div className="step" key={s[0]}><span>{s[0]}</span><div className="step-dot"></div><h3>{s[1]}</h3><p>{s[2]}</p></div>)}
         </div>
       </section>
