@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
 const services = [
@@ -161,6 +161,29 @@ function App() {
   const currentCategory = serviceCategories[serviceTab]
   const currentServices = currentCategory.services
   const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const elements = document.querySelectorAll('.intro > *, .service-tabs, .services-heading, .tier-card, .tier-note, .process-heading, .step, .contact > :not(.contact-glow)')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' })
+    elements.forEach((element) => {
+      if (!element.classList.contains('is-revealed')) {
+        element.classList.add('scroll-reveal')
+        observer.observe(element)
+      }
+    })
+    return () => {
+      observer.disconnect()
+      elements.forEach((element) => element.classList.remove('scroll-reveal'))
+    }
+  }, [serviceTab])
+
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setMenuOpen(false) }
 
   return (
