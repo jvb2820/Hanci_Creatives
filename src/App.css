@@ -104,13 +104,13 @@ button:focus-visible,a:focus-visible { outline:2px solid #8eb7ff; outline-offset
 @media(max-width:600px) { .service-tabs { width:100%; gap:3px; }.service-tabs>button { flex:1 1 0; justify-content:center; padding:11px 6px; font-size:10px; white-space:normal; text-align:center; line-height:1.4; }.service-tabs>button>span:last-child { display:none; } }
 /* Calm entrances for scrolling and service changes. Translate stays separate
    from hover transforms and the floating selector animation. */
-.scroll-reveal { opacity:0; translate:0 22px; transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1); }
+.scroll-reveal { opacity:0; translate:0 22px; transition:opacity 1.15s ease,translate 1.15s cubic-bezier(.2,.7,.2,1); transition-delay:120ms; }
 .scroll-reveal.is-revealed { opacity:1; translate:0 0; }
-.intro>div:nth-child(2).scroll-reveal { transition-delay:100ms; }
-.tier-card.scroll-reveal { transition:opacity .65s ease,translate .65s cubic-bezier(.2,.7,.2,1),transform .35s,background .35s; }
-.tier-card:nth-child(even).scroll-reveal { transition-delay:90ms; }
+.intro h2.scroll-reveal { transition-delay:220ms; }.intro>div>p.scroll-reveal { transition-delay:380ms; }
+.tier-card.scroll-reveal { transition:opacity 1s ease,translate 1s cubic-bezier(.2,.7,.2,1),transform .35s,background .35s; }
+.tier-card:nth-child(even).scroll-reveal { transition-delay:200ms; }
 .step:nth-child(2).scroll-reveal { transition-delay:70ms; }.step:nth-child(3).scroll-reveal { transition-delay:140ms; }.step:nth-child(4).scroll-reveal { transition-delay:210ms; }
-.service-panel { animation:service-panel-enter .45s cubic-bezier(.2,.7,.2,1) both; }
-.service-tabs>button { transition:background .3s,border-color .3s,color .3s,box-shadow .3s; }
+.service-panel { animation:service-panel-enter 1s cubic-bezier(.2,.7,.2,1) both; }
+.service-tabs>button { transition:background 1s ease,border-color 1s ease,color 1s ease,box-shadow 1s ease; }
 @keyframes service-panel-enter { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce) { .scroll-reveal,.scroll-reveal.is-revealed { opacity:1; translate:none; transition:none; }.service-panel { animation:none; } }

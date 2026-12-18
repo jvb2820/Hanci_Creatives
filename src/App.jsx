@@ -163,7 +163,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const elements = document.querySelectorAll('.intro > *, .service-tabs, .services-heading, .tier-card, .tier-note, .process-heading, .step, .contact > :not(.contact-glow)')
+    const elements = document.querySelectorAll('.intro > .section-no, .intro h2, .intro > div > p, .service-tabs, .services-heading, .tier-card, .tier-note, .process-heading, .step, .contact > :not(.contact-glow)')
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
