@@ -85,7 +85,57 @@ function gmailCompose(serviceTitle) {
   return `https://mail.google.com/mail/?${new URLSearchParams({ view: 'cm', fs: '1', to: contactEmail, su: subject, body })}`
 }
 
-const serviceTabs = ['Web Solutions', 'Digital Marketing']
+marketingServices.push({
+  id: '08', tag: 'SOCIAL / ONGOING SUPPORT', title: 'Social Media Management',
+  desc: 'Keep your brand active and consistent with a coordinated approach to content, publishing, and day-to-day social presence.',
+  price: 'Tailored monthly quote', tone: 'green', icon: 'social', badge: 'SHOW UP CONSISTENTLY',
+  examples: 'Facebook / Instagram / TikTok / Custom channel mix',
+  features: ['Content planning and a shared publishing calendar', 'Branded posts and captions for your selected platforms', 'Scheduling and publishing with your approval', 'Community response guidelines and performance summaries'],
+  addons: 'Optional inbox and comment management, short-form video editing, and campaign content.',
+  detailTitle: 'SUPPORT THAT FITS YOUR TEAM',
+  detail: 'We agree on channels, post quantities, approval steps, and community management hours before the engagement starts.',
+})
+
+const partnershipServices = [
+  {
+    id: '09', tag: 'CREATORS / PARTNERSHIPS', title: 'Influencer Outreach',
+    desc: 'Connect your brand with relevant creators through thoughtful research, outreach, and collaboration coordination.',
+    price: 'Tailored campaign quote', tone: 'pink', icon: 'social', badge: 'FIND YOUR BRAND FIT',
+    examples: 'Creator collaborations / Product seeding / Brand campaigns',
+    features: ['Creator research aligned with your audience and goals', 'Influencer shortlists for your review', 'Outreach and collaboration brief preparation', 'Coordination of agreed deliverables and timelines'],
+    addons: 'Optional product seeding coordination, additional creator sourcing, and campaign reporting.',
+    detailTitle: 'CLEAR COLLABORATION TERMS',
+    detail: 'Creator participation, fees, usage rights, and deliverables are agreed separately. Outreach does not guarantee a partnership.',
+  },
+  {
+    id: '10', tag: 'PR / BRAND COMMUNICATIONS', title: 'Public Relations Support',
+    desc: 'Give your announcements a clear story and connect with relevant media, communities, and potential partners.',
+    price: 'Quoted to your requirements', tone: 'violet', icon: 'design', badge: 'TELL A STRONGER STORY',
+    examples: 'Brand announcements / Product launches / Media outreach',
+    features: ['Messaging and announcement planning', 'Press release and media kit preparation', 'Relevant media and community contact research', 'Pitch preparation, outreach, and follow-up coordination'],
+    addons: 'Optional launch communications, additional press materials, and coverage summaries.',
+    detailTitle: 'A FOCUSED OUTREACH PLAN',
+    detail: 'We define your story, target contacts, and outreach scope together. Editorial coverage and publication decisions remain with each outlet.',
+  },
+  {
+    id: '11', tag: 'CAMPAIGNS / COORDINATION', title: 'Brand Launch & Campaign Support',
+    desc: 'Bring your content, creator collaborations, and PR activities into one coordinated campaign for your next launch.',
+    price: 'Custom package quote', tone: 'cyan', icon: 'systems', badge: 'ONE CONNECTED CAMPAIGN',
+    examples: 'Business launches / Product campaigns / Brand activations',
+    features: ['Campaign concept, key messages, and rollout plan', 'Coordination across social, creator, and PR activities', 'Launch asset and content requirements planning', 'Campaign timeline and post-campaign summary'],
+    addons: 'Combine social media management, creator outreach, and creative production in a scoped package.',
+    detailTitle: 'BUILT AROUND YOUR LAUNCH',
+    detail: 'We agree on channels, responsibilities, deliverables, and timelines. Creator fees, media placements, and production costs are scoped separately where applicable.',
+  },
+]
+
+const serviceCategories = [
+  { label: 'Web Solutions', title: 'Your website.', accent: 'Your next step.', description: 'From a standout company presence to a platform with powerful backend features, choose the foundation that fits your goals.', services, note: 'Every project is scoped individually. Final pricing depends on your pages, features, and selected add-ons. Hosting and domain costs, where applicable, are separate.' },
+  { label: 'Digital Marketing', title: 'Your social presence.', accent: 'A stronger impression.', description: 'Create, refresh, or manage your presence across Facebook, Instagram, and TikTok with consistent visuals, thoughtful content, and ongoing support.', services: marketingServices, note: 'Each social media project is scoped individually. Pricing depends on platforms, content quantities, management scope, and selected add-ons.' },
+  { label: 'PR & Partnerships', title: 'Your story.', accent: 'The right connections.', description: 'Bring your brand to new audiences with creator collaborations, public relations, and coordinated launch campaigns.', services: partnershipServices, note: 'Each engagement is scoped to your goals. Creator fees, third-party costs, and campaign deliverables are agreed before work begins.' },
+]
+
+const serviceTabs = serviceCategories.map((category) => category.label)
 
 const disciplines = [
   { tag: 'DESIGN', label: 'Brand & design', title: 'Make your mark.', description: 'Distinctive identities, creative direction, and visuals that give your brand a voice.', icon: 'design' },
@@ -108,7 +158,8 @@ function App() {
   const [discipline, setDiscipline] = useState(0)
   const activeDiscipline = disciplines[discipline]
   const [serviceTab, setServiceTab] = useState(0)
-  const currentServices = serviceTab === 0 ? services : marketingServices
+  const currentCategory = serviceCategories[serviceTab]
+  const currentServices = currentCategory.services
   const [menuOpen, setMenuOpen] = useState(false)
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setMenuOpen(false) }
 
@@ -172,9 +223,10 @@ function App() {
         <div className="service-tabs" role="tablist" aria-label="Our services">
           {serviceTabs.map((tab, index) => <button key={tab} id={`service-tab-${index}`} role="tab" aria-selected={serviceTab === index} aria-controls={`service-panel-${index}`} tabIndex={serviceTab === index ? 0 : -1} onClick={() => setServiceTab(index)} onKeyDown={(event) => {
             let next
-            if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') next = 1 - serviceTab
+            if (event.key === 'ArrowRight') next = (serviceTab + 1) % serviceTabs.length
+            else if (event.key === 'ArrowLeft') next = (serviceTab - 1 + serviceTabs.length) % serviceTabs.length
             else if (event.key === 'Home') next = 0
-            else if (event.key === 'End') next = 1
+            else if (event.key === 'End') next = serviceTabs.length - 1
             else return
             event.preventDefault()
             setServiceTab(next)
@@ -183,8 +235,8 @@ function App() {
         </div>
         <div key={serviceTab} id={`service-panel-${serviceTab}`} role="tabpanel" aria-labelledby={`service-tab-${serviceTab}`} tabIndex={0} className="service-panel">
         <div className="services-heading">
-          <div><div className="section-no">/ {serviceTab === 0 ? 'WEB SOLUTIONS' : 'DIGITAL MARKETING'}</div><h2>{serviceTab === 0 ? 'Your website.' : 'Your social presence.'}<br/><em>{serviceTab === 0 ? 'Your next step.' : 'A stronger impression.'}</em></h2></div>
-          <p>{serviceTab === 0 ? 'From a standout company presence to a platform with powerful backend features, choose the foundation that fits your goals.' : 'Start fresh or elevate what you already have. Our Facebook page services help your business show up with clarity, consistency, and personality.'}</p>
+          <div><div className="section-no">/ {currentCategory.label.toUpperCase()}</div><h2>{currentCategory.title}<br/><em>{currentCategory.accent}</em></h2></div>
+          <p>{currentCategory.description}</p>
         </div>
         <div className="service-grid tier-grid">
           {currentServices.map((service) => (
@@ -200,7 +252,7 @@ function App() {
             </article>
           ))}
         </div>
-        <p className="tier-note">{serviceTab === 0 ? 'Every project is scoped individually. Final pricing depends on your pages, features, and selected add-ons. Hosting and domain costs, where applicable, are separate.' : 'Each social media project is scoped individually. Final pricing depends on the setup, design work, and selected add-ons. Tell us what your business needs and we will put together a tailored quote.'}</p>
+        <p className="tier-note">{currentCategory.note}</p>
         </div>
       </section>
 
