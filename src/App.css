@@ -87,8 +87,8 @@ button:focus-visible,a:focus-visible { outline:2px solid #8eb7ff; outline-offset
 /* A soft, sequential light pass across the hero lettering. */
 .hero-title .headline-line { position:relative; display:inline-block; color:#f5f7fb; -webkit-text-stroke:0; }
 .hero-title .headline-outline { color:transparent; -webkit-text-stroke:1px #8790a5; }
-.hero-title .headline-line::after { content:attr(data-text); position:absolute; inset:0; pointer-events:none; color:transparent; -webkit-text-stroke:0; background:linear-gradient(105deg,transparent 32%,rgba(116,157,232,.12) 42%,rgba(164,194,247,.58) 50%,rgba(116,157,232,.12) 58%,transparent 68%); background-size:300% 100%; background-position:100% 0; -webkit-background-clip:text; background-clip:text; animation:headline-light-pass 12s linear infinite; }
-.hero-title .headline-line:nth-of-type(2)::after { animation-delay:1.5s; }
-.hero-title .headline-line:nth-of-type(3)::after { animation-delay:3s; }
-@keyframes headline-light-pass { 0% { background-position:100% 0; opacity:0; } 3% { opacity:1; } 28% { background-position:0% 0; opacity:1; } 32%,100% { background-position:0% 0; opacity:0; } }
+.hero-title .headline-line::after { content:attr(data-text); position:absolute; inset:0; pointer-events:none; color:transparent; -webkit-text-stroke:0; background:linear-gradient(105deg,transparent 32%,rgba(116,157,232,.12) 42%,rgba(164,194,247,.58) 50%,rgba(116,157,232,.12) 58%,transparent 68%); background-size:300% 100%; background-position:100% 0; -webkit-background-clip:text; background-clip:text; animation:headline-light-pass 5s linear infinite; }
+.hero-title .headline-line:nth-of-type(2)::after { animation-delay:-3.33s; }
+.hero-title .headline-line:nth-of-type(3)::after { animation-delay:-1.67s; }
+@keyframes headline-light-pass { from { background-position:100% 0; } to { background-position:0% 0; } }
 @media(prefers-reduced-motion:reduce) { .hero-title .headline-line::after { display:none; } }
