@@ -133,7 +133,7 @@ function App() {
         <div className="hero-grid">
           <div className="hero-copy">
             <div className="eyebrow"><i></i> DIGITAL STUDIO · PHILIPPINES</div>
-            <h1>We create<br/><span>bold digital</span><br/>experiences.</h1>
+            <h1 className="hero-title"><span className="headline-line" data-text="We create">We create</span><br/><span className="headline-line headline-outline" data-text="bold digital">bold digital</span><br/><span className="headline-line" data-text="experiences.">experiences.</span></h1>
             <p>Branding. Content. Social. Digital. One creative studio to bring your whole brand to life.</p>
             <div className="hero-actions">
               <button className="primary" onClick={() => scrollTo('services')}>Explore our services <span>↓</span></button>

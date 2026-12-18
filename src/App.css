@@ -84,3 +84,11 @@ button:focus-visible,a:focus-visible { outline:2px solid #8eb7ff; outline-offset
 @media(max-width:600px) { .service-tabs { gap:8px; }.service-tabs>button { padding:16px 12px; gap:8px; font-size:14px; }.service-tabs>button>span:first-child { display:none; } }
 .nav-cta { text-decoration:none; }.service-contact { display:inline-flex; align-items:center; gap:12px; flex-shrink:0; border:1px solid var(--line); padding:12px; text-decoration:none; color:#e4ecff; font:10px 'DM Mono',monospace; letter-spacing:0; transition:background .2s,border-color .2s; }.service-contact:hover { background:var(--blue); border-color:var(--blue); }.service-contact span { font-size:17px; }.tier-card .card-bottom { gap:14px; }.contact .contact-address { margin:16px 0 10px; font:12px 'DM Mono',monospace; color:#b8c6de; }.compose-hint { display:block; color:#7e8a9f; font-size:12px; line-height:1.7; max-width:440px; margin:auto; }.contact a.email-fallback { margin-top:16px; padding:5px 0; font:11px 'Manrope',sans-serif; color:#92a2bb; border-color:#ffffff20; }.tier-grid .tier-card:last-child:nth-child(odd) { grid-column:1/-1; }
 @media(max-width:420px) { .tier-card .card-bottom { align-items:flex-start; flex-direction:column; } }
+/* A soft, sequential light pass across the hero lettering. */
+.hero-title .headline-line { position:relative; display:inline-block; color:#f5f7fb; -webkit-text-stroke:0; }
+.hero-title .headline-outline { color:transparent; -webkit-text-stroke:1px #8790a5; }
+.hero-title .headline-line::after { content:attr(data-text); position:absolute; inset:0; pointer-events:none; color:transparent; -webkit-text-stroke:0; background:linear-gradient(105deg,transparent 32%,rgba(116,157,232,.12) 42%,rgba(164,194,247,.58) 50%,rgba(116,157,232,.12) 58%,transparent 68%); background-size:300% 100%; background-position:100% 0; -webkit-background-clip:text; background-clip:text; animation:headline-light-pass 12s linear infinite; }
+.hero-title .headline-line:nth-of-type(2)::after { animation-delay:1.5s; }
+.hero-title .headline-line:nth-of-type(3)::after { animation-delay:3s; }
+@keyframes headline-light-pass { 0% { background-position:100% 0; opacity:0; } 3% { opacity:1; } 28% { background-position:0% 0; opacity:1; } 32%,100% { background-position:0% 0; opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .hero-title .headline-line::after { display:none; } }
