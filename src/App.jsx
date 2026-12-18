@@ -144,6 +144,10 @@ const disciplines = [
   { tag: 'SYSTEMS', label: 'Creative systems', title: 'Find your flow.', description: 'Custom tools, learning platforms, and connected systems that help your team move forward.', icon: 'systems' },
 ]
 
+function SlidingWords({ text, offset = 0 }) {
+  return text.split(' ').map((word, index) => <span className="word-mask" key={`${word}-${index}`}><span className="sliding-word" style={{ '--word-delay': `${offset + index * 65}ms` }}>{word}</span>{' '}</span>)
+}
+
 function CreativeIcon({ type }) {
   return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {type === 'design' && <><path d="M24 5 36 25 24 42 12 25Z"/><path d="M24 5v20m-12 0h24M24 25v17"/><circle cx="24" cy="25" r="3"/></>}
@@ -163,7 +167,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const elements = document.querySelectorAll('.intro > .section-no, .intro h2, .intro > div > p, .service-tabs, .services-heading, .tier-card, .tier-note, .process-heading, .step, .contact > :not(.contact-glow)')
+    const elements = document.querySelectorAll('.service-tabs, .services-heading, .tier-card, .tier-note, .process-heading, .step, .contact > :not(.contact-glow)')
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -183,6 +187,20 @@ function App() {
       elements.forEach((element) => element.classList.remove('scroll-reveal'))
     }
   }, [serviceTab])
+
+  useEffect(() => {
+    const section = document.getElementById('about')
+    if (!section || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(([entry]) => {
+      section.classList.toggle('intro-in-view', entry.isIntersecting)
+    }, { threshold: 0, rootMargin: '0px 0px -60px 0px' })
+    section.classList.add('intro-motion-ready')
+    observer.observe(section)
+    return () => {
+      observer.disconnect()
+      section.classList.remove('intro-motion-ready', 'intro-in-view')
+    }
+  }, [])
 
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setMenuOpen(false) }
 
@@ -237,8 +255,8 @@ function App() {
       <section className="intro" id="about">
         <div className="section-no">/ 01 — WHAT WE DO</div>
         <div>
-          <h2>More than a website.<br/><em>Your whole brand.</em></h2>
-          <p>We shape identities, create content, grow communities, and build digital experiences. From your first brand idea to your next big campaign, we connect strategy, creativity, and technology to make every touchpoint unmistakably yours.</p>
+          <h2 aria-label="More than a website. Your whole brand."><SlidingWords text="More than a website."/><br/><em><SlidingWords text="Your whole brand." offset={230}/></em></h2>
+          <p><SlidingWords text="We shape identities, create content, grow communities, and build digital experiences. From your first brand idea to your next big campaign, we connect strategy, creativity, and technology to make every touchpoint unmistakably yours." offset={350}/></p>
         </div>
       </section>
 
